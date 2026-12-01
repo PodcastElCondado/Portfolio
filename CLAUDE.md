@@ -51,7 +51,9 @@ Inici (foto amb rètol de TV, titular "Esport, cultura i política", descàrregu
 A `const R=[...]`, al principi: `"ID_INSTAGRAM"` o, si també és a TikTok/Shorts, `["ID_INSTAGRAM","URL_TIKTOK","URL_SHORTS"]` (surt "També a TikTok (@condadocat) · YouTube"). TikTok @condadocat és el compte d'esport en català. Sempre l'enllaç d'Instagram com a principal.
 
 ### Episodis del podcast
-`const EP=[...]`: els 5 últims, amb títol, data, durada, URL de l'àudio (enclosure del RSS) i enllaç. RSS: `https://anchor.fm/s/dbef8c98/podcast/rss`. Spotify: `https://open.spotify.com/show/7HmENew442v1DZRjonUowm`. No s'actualitza sol.
+`const EP=[...]`: els 5 últims, amb títol, data, durada, URL de l'àudio (enclosure del RSS) i enllaç. RSS: `https://anchor.fm/s/dbef8c98/podcast/rss`. Spotify: `https://open.spotify.com/show/7HmENew442v1DZRjonUowm`.
+
+**Automàtic (des de l'1/12/2026):** ho fa la tasca programada **"Publicar episodios nuevos del podcast en el portfolio"** (`trig_01Ki1ZGj9mipE9Fojo7Zm4yn`), cada dia a les **13:47** (Europe/Madrid), a l'entorn cloud **"portfolio"** (té `anchor.fm` permès). Si el RSS té episodis nous, reescriu `EP` amb els 5 últims, actualitza els 3 episodis del PDF (`EPS` a `tools/pdf_build.py`), regenera els PDF (`CHROME=/opt/pw-browsers/chromium python3 tools/pdf_build.py`), fa les comprovacions i push a `main` ("Nou episodi: …").
 
 ### Peces de ràdio
 `const A=[[...emeses],[...proves d'estudi]]` amb `["clau","fitxer","durada"]`; els títols i subtítols són a `T.<idioma>.aud`.
