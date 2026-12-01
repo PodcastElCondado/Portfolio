@@ -263,7 +263,7 @@ a{text-decoration:none}
   <div class="grid" id="videos"></div>
   <a class="ytc" href="https://www.youtube.com/@ElCondado_" target="_blank" rel="noopener" data-i="ytC">Veure el canal a YouTube →</a>
   <div class="reels">
-    <h3 data-i="rHead">Reels originals</h3>
+    <h3 data-i="rHead">Reels i clips</h3>
     <p style="margin:8px 0 18px" data-i="rNote"></p>
     <div class="grid" id="reels"></div>
   </div>
@@ -334,7 +334,7 @@ p2:"Combino rigor informatiu i narrativa audiovisual: investigo, escric, produei
 cta1:"Veure treballs",cta2:"Contacte",
 quick:"<span><strong>Periodisme</strong> · UAB</span><span><strong>Producció TV, ràdio i premsa</strong> · UAB</span><span><strong>Català · Castellà · Anglès</strong></span>",
 cRole:"Mitjà digital i podcast propi",cDesc:"Esport, cultura i entreteniment amb mirada pròpia: previes i guies d'esdeveniments, anàlisi, vlogs des de dins i el podcast HailMary. Present a YouTube, TikTok, Instagram i X. La cobertura del Benidorm Fest 2026 va superar les 34.000 reproduccions en reels.",
-vHead:"Vídeos a YouTube",rHead:"Reels originals",rNote:"Més de 90.000 reproduccions en l'últim any.",
+vHead:"Vídeos a YouTube",rHead:"Reels i clips",rNote:"Més de 90.000 reproduccions en l'últim any.",
 fAll:"Tots",fVlog:"Vlogs",fPod:"Podcast",fGuia:"Guies i previes",fRep:"Anàlisi",
 yt:"Veure a YouTube →",ig:"Veure a Instagram →",reel:"Reel",
 dStatus:"En desenvolupament · Cerca de productora i pressupost",dBy:"Un documental de Marc Alonso · Idea, direcció i producció",posterAlt:"Cartell provisional de L'últim alè dels Dragons",
@@ -359,7 +359,7 @@ p2:"Combino rigor informativo y narrativa audiovisual: investigo, escribo, produ
 cta1:"Ver trabajos",cta2:"Contacto",
 quick:"<span><strong>Periodismo</strong> · UAB</span><span><strong>Producción TV, radio y prensa</strong> · UAB</span><span><strong>Catalán · Castellano · Inglés</strong></span>",
 cRole:"Medio digital y podcast propio",cDesc:"Deporte, cultura y entretenimiento con mirada propia: previas y guías de eventos, análisis, vlogs desde dentro y el podcast HailMary. Presente en YouTube, TikTok, Instagram y X. La cobertura del Benidorm Fest 2026 superó las 34.000 reproducciones en reels.",
-vHead:"Vídeos en YouTube",rHead:"Reels originales",rNote:"Más de 90.000 reproducciones en el último año.",
+vHead:"Vídeos en YouTube",rHead:"Reels y clips",rNote:"Más de 90.000 reproducciones en el último año.",
 fAll:"Todos",fVlog:"Vlogs",fPod:"Podcast",fGuia:"Guías y previas",fRep:"Análisis",
 yt:"Ver en YouTube →",ig:"Ver en Instagram →",reel:"Reel",
 dStatus:"En desarrollo · Búsqueda de productora y presupuesto",dBy:"Un documental de Marc Alonso · Idea, dirección y producción",posterAlt:"Cartel provisional de L'últim alè dels Dragons",
@@ -384,7 +384,7 @@ p2:"I combine rigorous reporting with audiovisual storytelling: I research, writ
 cta1:"See my work",cta2:"Contact",
 quick:"<span><strong>Journalism</strong> · UAB</span><span><strong>TV, radio and press production</strong> · UAB</span><span><strong>Catalan · Spanish · English</strong></span>",
 cRole:"My own digital outlet and podcast",cDesc:"Sport, culture and entertainment with a point of view: event previews and guides, analysis, behind-the-scenes vlogs and the HailMary podcast. On YouTube, TikTok, Instagram and X. Our Benidorm Fest 2026 coverage passed 34,000 reel views.",
-vHead:"YouTube videos",rHead:"Original reels",rNote:"Over 90,000 views in the last year.",
+vHead:"YouTube videos",rHead:"Reels and clips",rNote:"Over 90,000 views in the last year.",
 fAll:"All",fVlog:"Vlogs",fPod:"Podcast",fGuia:"Guides and previews",fRep:"Analysis",
 yt:"Watch on YouTube →",ig:"Watch on Instagram →",reel:"Reel",
 dStatus:"In development · Seeking a production company and budgeting",dBy:"A documentary by Marc Alonso · Concept, direction and production",posterAlt:"Provisional poster for L'últim alè dels Dragons",
@@ -432,8 +432,9 @@ const EP=[["Una de castells y ajedrez","2026-09-28","44 min","https://anchor.fm/
 ["La píldora de una pretemporada en Bahrein","2024-02-25","6 min","https://anchor.fm/s/dbef8c98/podcast/play/83116226/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2024-1-24%2F368574616-44100-2-02ca083d9d625.mp3","https://podcasters.spotify.com/pod/show/el-condado/episodes/La-pldora-de-una-pretemporada-en-Bahrein-e2g70o2"]];
 const BL=[["Juventudes y leyendas en la batalla de la Super Bowl LIII","https://el-condado.blogspot.com/2019/02/articulo-original-en-sexto-anillo.html","wPrev","2019",1],["Los Steelers, una apisonadora durante el TNF","https://el-condado.blogspot.com/2019/02/los-steelers-una-apisonadora-durante-el.html","wCron","2018",1],["Los 40 años de historia del Instant Replay","https://el-condado.blogspot.com/2018/07/los-40-anos-de-historia-del-instant.html","wRep","2018",0]];
 const fmtD=(s)=>{try{return new Intl.DateTimeFormat(lang==="en"?"en-GB":lang,{day:"numeric",month:"short",year:"numeric"}).format(new Date(s))}catch(e){return s}};
-// Reels, del més recent al més antic: [id d'Instagram, enllaç a TikTok, enllaç a YouTube Shorts] (els dos últims opcionals).
-const R=[["DgGKtsmRg-8","https://www.tiktok.com/@condadocat/video/7711455884777360663","https://youtube.com/shorts/-zSd95tbqfc"],"DUlQbCUiH54","Dd7Wq18Irg9","DY93-xLNk6s","DYfGW7aRz0q","DYT7wEuuGMo"].map(r=>Array.isArray(r)?r:[r]);
+// Reels i clips, del més recent al més antic: [id d'Instagram, enllaç a TikTok, enllaç a YouTube Shorts] (els dos últims opcionals, "" si no n'hi ha). Només es mostren els MAXR primers.
+const MAXR=6;
+const R=[["DgX8fb5z7xf","","https://youtube.com/shorts/PQY62KuE7Bg"],["DgNNVF3RKUF","","https://youtube.com/shorts/xgfg2nCE3t4"],["DgGKtsmRg-8","https://www.tiktok.com/@condadocat/video/7711455884777360663","https://youtube.com/shorts/-zSd95tbqfc"],"DUlQbCUiH54","Dd7Wq18Irg9","DY93-xLNk6s","DYfGW7aRz0q","DYT7wEuuGMo"].slice(0,MAXR).map(r=>Array.isArray(r)?r:[r]);
 const also=(t,tk,yt)=>(tk||yt)?`<p class="also">${t.alsoOn} ${[tk?`<a href="${tk}" target="_blank" rel="noopener">TikTok <span>(@condadocat)</span></a>`:"",yt?`<a href="${yt}" target="_blank" rel="noopener">YouTube</a>`:""].filter(Boolean).join(" · ")}</p>`:"";
 // Etiquetes dinàmiques: només surten les categories que tenen algun vídeo visible.
 // Per afegir-ne una de nova: posar la clau al vídeo (p. ex. "entrevista") i el text a T (catLabel).
