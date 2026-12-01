@@ -48,11 +48,11 @@ Inici (foto amb rètol de TV, titular "Esport, cultura i política", descàrregu
 - Per canviar-la: `update_trigger` sobre `trig_01FekTv7enExiLudtwhVRYzN`.
 
 ### Afegir un reel
-A `const R=[...]`, al principi: `"ID_INSTAGRAM"` o, si també és a TikTok/Shorts, `["ID_INSTAGRAM","URL_TIKTOK","URL_SHORTS"]` (surt "També a TikTok (@condadocat) · YouTube"). TikTok @condadocat és el compte d'esport en català. Sempre l'enllaç d'Instagram com a principal. Si no hi ha TikTok, posa `""` al seu lloc.
+A `const R=[...]`, al principi: `"ID_INSTAGRAM"` o, si també és a TikTok/Shorts, `["ID_INSTAGRAM","URL_TIKTOK","URL_SHORTS"]` (surt "També a TikTok (@compte) · YouTube"; el compte es llegeix de l'URL). En Marc té **dos comptes de TikTok**: **@condadocat** (esport en català) i **@marcalob** (el gran, el normal). Si un clip és a tots dos, posa'n un (prioritza @marcalob). Sempre l'enllaç d'Instagram com a principal. Si no hi ha TikTok, posa `""` al seu lloc.
 
 La secció es diu **"Reels i clips"** (també hi van clips dels vídeos, no només reels originals). Només es mostren els `MAXR = 6` primers; els antics no cal esborrar-los.
 
-**Automàtic (des de l'1/12/2026):** tasca programada **"Publicar reels y clips nuevos en el portfolio"** (`trig_013GPXgC73EorJ7NTikH9gz3`), cada dia a les **14:17** (Europe/Madrid), entorn "portfolio". Llegeix els reels d'Instagram via **Metricool** (IGRE02/IGRE06/IGRE03) i només afegeix els que porten **#ElCondado** al text (criteri d'en Marc: els reels personals no hi van). Si troba el mateix clip a YouTube Shorts (RSS del canal), hi posa l'enllaç. TikTok no surt a Metricool: aquest enllaç s'ha d'afegir a mà. Necessita el connector de Metricool afegit a la tasca des de claude.ai.
+**Automàtic (des de l'1/12/2026):** tasca programada **"Publicar reels y clips nuevos en el portfolio"** (`trig_013GPXgC73EorJ7NTikH9gz3`), cada dia a les **14:17** (Europe/Madrid), entorn "portfolio". Llegeix els reels d'Instagram via **Metricool** (IGRE02/IGRE06/IGRE03) i només afegeix els que porten **#ElCondado** al text (criteri d'en Marc: els reels personals no hi van). Si troba el mateix clip a YouTube Shorts (RSS del canal), hi posa l'enllaç. TikTok: Metricool només admet un compte i en Marc hi connectarà @marcalob; quan hi sigui (mètriques TKPO02/TKPO03/TKPO05), la tasca hi posarà l'enllaç sola. Els de @condadocat els avisa en Marc i s'afegeixen a mà. A 1/12/2026 encara no hi havia cap TikTok connectat a Metricool. Necessita el connector de Metricool afegit a la tasca des de claude.ai.
 
 ### Episodis del podcast
 `const EP=[...]`: els 5 últims, amb títol, data, durada, URL de l'àudio (enclosure del RSS) i enllaç. RSS: `https://anchor.fm/s/dbef8c98/podcast/rss`. Spotify: `https://open.spotify.com/show/7HmENew442v1DZRjonUowm`.
