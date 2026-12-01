@@ -40,6 +40,13 @@ Inici (foto amb rètol de TV, titular "Esport, cultura i política", descàrregu
 4. Només es mostren els `MAXV = 12` primers; el 13è desapareix sol. Les etiquetes de filtre es generen soles segons les categories visibles. Categoria nova: afegeix-la a `CAT_ORDER`, `catKey` i el text als tres idiomes.
 5. Si el vídeo és una estrena programada encara privada, no es pot llegir el títol: demana'l a en Marc o espera que sigui públic.
 
+**Automàtic (des de l'1/12/2026):** en Marc vol que els vídeos nous es publiquin sols, sense avisar-lo. Ho fa la tasca programada de Claude **"Publicar vídeos nuevos en el portfolio"**, cada dia a les **13:17** (Europe/Madrid), a l'entorn cloud **"portfolio"** (té `www.youtube.com` permès; a l'entorn Default YouTube està bloquejat).
+- Detecta vídeos amb el RSS del canal: `https://www.youtube.com/feeds/videos.xml?channel_id=UC5xWb2_I_ZZqhyMtMVla4Jg` (últims 14 dies, IDs que no surten a `index.html`).
+- Descarta els Shorts: `https://www.youtube.com/shorts/ID` respon **200 si és un Short** i **303 si és un vídeo normal**.
+- Títol amb oEmbed; si el vídeo encara és privat, ho torna a provar l'endemà.
+- Fa les comprovacions obligatories, commit "Nou vídeo: …" i push a `main`; avisa en Marc al mòbil.
+- Per canviar-la: `update_trigger` sobre `trig_01FekTv7enExiLudtwhVRYzN`.
+
 ### Afegir un reel
 A `const R=[...]`, al principi: `"ID_INSTAGRAM"` o, si també és a TikTok/Shorts, `["ID_INSTAGRAM","URL_TIKTOK","URL_SHORTS"]` (surt "També a TikTok (@condadocat) · YouTube"). TikTok @condadocat és el compte d'esport en català. Sempre l'enllaç d'Instagram com a principal.
 
