@@ -61,9 +61,9 @@ T = {
   com="Communications", comL=[("Community Manager · Barcelona Dragons", "2024"), ("Content creator · El Condado", "Since 2020")],
   tools="Tools", talk="Let's talk", listen="Videos, audio and episodes on the website"),
 }
-EPS = {'ca': [("Una de castells y ajedrez", "28 set. 2026", "44 min"), ("¿Estamos dentro de una burbuja? | HailMary", "22 set. 2026", "36 min"), ("Un Hail Mary renovado: nueva temporada NFL", "15 set. 2026", "31 min")],
- 'es': [("Una de castells y ajedrez", "28 sept. 2026", "44 min"), ("¿Estamos dentro de una burbuja? | HailMary", "22 sept. 2026", "36 min"), ("Un Hail Mary renovado: nueva temporada NFL", "15 sept. 2026", "31 min")],
- 'en': [("Una de castells y ajedrez", "28 Sep 2026", "44 min"), ("¿Estamos dentro de una burbuja? | HailMary", "22 Sep 2026", "36 min"), ("Un Hail Mary renovado: nueva temporada NFL", "15 Sep 2026", "31 min")]}
+EPS = {'ca': [('Animales en la NFL, Madrid y expansión | Hail Mary', '1 des. 2026', '56 min'), ("Una de castells y ajedrez", '28 set. 2026', "44 min"), ("¿Estamos dentro de una burbuja? | HailMary", '22 set. 2026', "36 min")],
+ 'es': [('Animales en la NFL, Madrid y expansión | Hail Mary', '1 dic. 2026', '56 min'), ("Una de castells y ajedrez", '28 sept. 2026', "44 min"), ("¿Estamos dentro de una burbuja? | HailMary", '22 sept. 2026', "36 min")],
+ 'en': [('Animales en la NFL, Madrid y expansión | Hail Mary', '1 Dec 2026', '56 min'), ("Una de castells y ajedrez", '28 Sep 2026', "44 min"), ("¿Estamos dentro de una burbuja? | HailMary", '22 Sep 2026', "36 min")]}
 TOOLS = ["DaVinci Resolve", "Fusion", "OBS Studio", "CapCut", "Canva", "Riverside.fm"]
 e = html.escape
 PLAY = '<svg viewBox="0 0 20 20" width="16" height="16"><circle cx="10" cy="10" r="10" fill="#1fcfa3"/><path d="M8 6l6 4-6 4z" fill="#06261d"/></svg>'
