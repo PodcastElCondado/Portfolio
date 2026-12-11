@@ -12,158 +12,274 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>Marc Alonso i Bueno</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b0c0d">
+<meta name="color-scheme" content="dark">
 <style>
-/* VOICE: confident broadcast journalist, direct and warm
-   IDEA: a TV broadcast — the portrait wears an on-air lower third, sections cut like a rundown
-   PICTURE: large portrait with chyron; dark studio band for El Condado; poster-lit band for the documentary
-   COLOUR and TYPE: warm paper + ink, El Condado teal accent; Dragons green/gold in its band; Barlow Condensed + Barlow
-   LAYOUT: portrait left, intro right; full-width bands; cards in fluid grids, stacked on phones */
-:root{color-scheme:light dark;--bg:light-dark(#f3f2ef,#111312);--ink:light-dark(#141615,#eceeed);--mut:light-dark(#5b605e,#a3aaa7);--line:light-dark(#d9d8d3,#2a2e2c);--card:light-dark(#fff,#1a1d1c);--teal:#1fcfa3;--tealD:light-dark(#0b8f6f,#3fe0b8);--studio:#141615;--green:#1d6b35;--gold:#f2c230}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Disseny: fosc tipus Linear / Arc (guia de disseny d'en Marc, desembre 2026).
+   Fons gairebé negre amb dues llums radials, superfícies en capes, un sol accent (verd El Condado),
+   font del sistema per a la interfície i Barlow Condensed només en títols i xifres grans. */
+:root{color-scheme:dark;
+  --bg:#0b0c0d;--s1:#141517;--s2:#1a1b1e;--s3:#222327;
+  --line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
+  --ink:#ededef;--ink2:#b9bac0;--mut:#80828a;
+  --acc:#1bc59e;--acc2:#35e0b4;--accbg:rgba(27,197,158,.14);--onacc:#04251c;
+  --warn:#f5b84a;--warnbg:rgba(245,184,74,.14);--red:#ff6b5e;--vio:#a78bfa;--viobg:rgba(167,139,250,.14);
+  --c-vlog:#5b9cff;--c-pod:#ff8a4c;--c-guia:#ff6bb5;--c-rep:#a78bfa;
+  --card:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --ui:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,sans-serif;
+  --brandf:"Barlow Condensed","Segoe UI",sans-serif;
+  --side:248px;
+  /* àlies antics (encara usats en algun estil en línia) */
+  --teal:var(--acc);--tealD:var(--acc2);--studio:var(--bg)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(34px,5vw,52px)}h3{font-size:24px}
-p{margin:0 0 1em;max-width:66ch}
+html{scroll-behavior:smooth;scroll-padding-top:24px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14.5px/1.6 var(--ui);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vmax 45vmax at 100% 0%,rgba(27,197,158,.11),transparent 70%),radial-gradient(55vmax 45vmax at 0% 100%,rgba(167,139,250,.06),transparent 70%)}
+h1,h2{font-family:var(--brandf);font-weight:700;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:.2px}
+h2{font-size:clamp(30px,3.6vw,40px)}
+h3{font:600 16.5px/1.3 var(--ui);margin:0;letter-spacing:-.1px}
+p{margin:0 0 1em;max-width:68ch}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
-.brand{font:700 22px "Barlow Condensed",sans-serif;text-decoration:none;margin-right:auto}
-.brand span{color:var(--tealD)}
-.links{display:flex;gap:18px;flex-wrap:wrap}
-.links a{text-decoration:none;font-weight:500;color:var(--mut);padding:6px 0}
-.links a:hover{color:var(--ink)}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang button{all:unset;cursor:pointer;font:600 14px Barlow,sans-serif;padding:8px 13px;min-width:24px;text-align:center}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-@media(max-width:760px){.links{display:none}}
-/* hero */
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
-.portrait{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:#ddd}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.ar{width:16px;height:16px;margin-left:6px;vertical-align:-3px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease)}
+a:hover>svg.ar{transform:translateX(3px)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:none;box-shadow:0 0 0 3px var(--accbg),0 0 0 1px var(--acc)}
+::selection{background:var(--accbg)}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding:clamp(28px,4vw,48px) clamp(16px,4vw,48px);container-type:inline-size}
+.sec-head{display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
+.sec-head p{color:var(--mut);margin:0;font-size:15px}
+
+/* ── navegació ───────────────────────────────── */
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:1px solid var(--line2)}
+.brand b{display:block;font-weight:600;font-size:14.5px;line-height:1.2}
+.brand small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3}
+.side{position:fixed;z-index:30;top:0;left:0;bottom:0;width:var(--side);display:flex;flex-direction:column;gap:18px;padding:20px 14px;background:rgba(14,15,16,.6);border-right:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.side>.brand{padding:4px 8px 10px}
+.links{display:flex;flex-direction:column;gap:2px}
+.links a{display:flex;align-items:center;gap:11px;min-height:38px;padding:0 10px;border-radius:10px;text-decoration:none;color:var(--ink2);font-weight:500;transition:background .15s,color .15s}
+.links a:hover{background:var(--s2);color:var(--ink)}
+.links a[aria-current=true]{background:var(--s3);color:var(--ink)}
+.links a[aria-current=true] svg{color:var(--acc2)}
+.links a[hidden]{display:none}
+.links em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:600;color:var(--ink2);background:var(--s3);border-radius:20px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.links a[aria-current=true] em{background:var(--accbg);color:var(--acc2)}
+.sfoot{margin-top:auto;display:flex;flex-direction:column;gap:12px;padding:0 4px}
+.sfoot small{color:var(--mut);font-size:12px;padding:0 6px}
+.lang{display:flex;padding:3px;gap:2px;background:var(--s1);border:1px solid var(--line);border-radius:10px}
+.lang button{all:unset;flex:1;cursor:pointer;text-align:center;font:600 13px var(--ui);padding:6px 0;border-radius:7px;color:var(--mut);transition:background .15s,color .15s}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--s3);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
+.lang button:focus-visible{box-shadow:0 0 0 2px var(--acc)}
+.top,.scrim{display:none}
+@media(min-width:960px){body{padding-left:var(--side)}}
+@media(max-width:959.98px){
+  html{scroll-padding-top:72px}
+  body{padding-top:60px}
+  .top{display:flex;position:fixed;z-index:31;top:0;left:0;right:0;height:60px;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;background:rgba(11,12,13,.72);border-bottom:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .top .brand img{width:32px;height:32px}
+  .menub{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 14px;border-radius:10px;background:var(--s2);border:1px solid var(--line);font-weight:600;font-size:14px;transition:transform .12s}
+  .menub:active{transform:scale(.96)}
+  .menub svg{transition:transform .25s var(--ease)}
+  .menub[aria-expanded=true] svg{transform:rotate(180deg)}
+  .menub:focus-visible{box-shadow:0 0 0 2px var(--acc)}
+  .side{top:60px;bottom:auto;right:0;width:auto;max-height:calc(100dvh - 60px);overflow:auto;padding:8px 12px 16px;gap:10px;background:rgba(20,21,23,.96);border:0;border-bottom:1px solid var(--line);border-radius:0 0 22px 22px;box-shadow:0 24px 60px rgba(0,0,0,.55);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s var(--ease),transform .25s var(--ease),visibility 0s .25s}
+  .side.open{visibility:visible;opacity:1;transform:none;transition:opacity .2s var(--ease),transform .25s var(--ease)}
+  .side>.brand{display:none}
+  .links a{min-height:56px;font-size:15.5px;padding:0 14px;border-radius:12px}
+  .links svg.i{width:20px;height:20px}
+  .sfoot{padding:4px 2px 0}
+  .lang button{padding:10px 0;font-size:14px}
+  .scrim{display:block;position:fixed;inset:60px 0 0;z-index:29;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+  .scrim.open{opacity:1;visibility:visible;transition:opacity .2s}
+}
+
+/* ── botons i pastilles ───────────────────────── */
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn,.spot,.ytc,.tzlink,.soc a,.dlb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 16px;border-radius:10px;font:600 14px/1 var(--ui);text-decoration:none;color:var(--ink);background:var(--s2);border:1px solid var(--line2);transition:background .15s,border-color .15s,transform .12s var(--ease);cursor:pointer}
+.btn:hover,.spot:hover,.ytc:hover,.tzlink:hover,.soc a:hover,.dlb:hover{background:var(--s3);border-color:rgba(255,255,255,.18)}
+.btn:active,.spot:active,.ytc:active,.tzlink:active,.soc a:active,.dlb:active,.filters button:active{transform:scale(.96)}
+.btn.fill,.spot:not(.rss){background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.btn.fill:hover,.spot:not(.rss):hover{background:var(--acc2);border-color:var(--acc2)}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.dl>span{font-size:13px;color:var(--mut);font-weight:500;margin-right:4px}
+.dlb svg{color:var(--acc2)}
+.dlb small{font-size:11px;font-weight:600;background:var(--accbg);color:var(--acc2);border-radius:20px;padding:2px 7px}
+.status{display:inline-flex;align-items:center;gap:8px;background:var(--warnbg);color:var(--warn);font-weight:600;font-size:13px;line-height:1.3;padding:5px 12px;border-radius:20px;margin-bottom:14px}
+.status::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--warn);animation:pulse 1.8s var(--ease) infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,184,74,.55)}70%{box-shadow:0 0 0 7px rgba(245,184,74,0)}100%{box-shadow:0 0 0 0 rgba(245,184,74,0)}}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span,.people span{background:var(--s2);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:13.5px;color:var(--ink2)}
+.people{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.people em{font-style:normal;color:var(--mut)}
+
+/* ── targetes ─────────────────────────────────── */
+.card,.vid,.ig,.box,.st,.trk,.acts>div,.studio .head,.pod,.contact .wrap,.early,.portrait,.rows .row{background:var(--card);border:1px solid var(--line);border-radius:16px;transition:transform .25s var(--ease),border-color .2s}
+.vid:hover,.box:hover,.st:hover,.acts>div:hover,.rows .row:hover,.trk:hover{transform:translateY(-2px);border-color:var(--line2)}
+
+/* ── inici ────────────────────────────────────── */
+.hero{padding-top:clamp(24px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+@container (min-width:700px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5cqw,56px)}}
+.portrait{position:relative;overflow:hidden;aspect-ratio:4/5;max-width:460px;width:100%;background:var(--s1)}
+@container (max-width:699.98px){.portrait{aspect-ratio:1/1.05;max-width:440px}}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
-.chyron{position:absolute;left:0;right:12%;bottom:8%;animation:in .8s .3s both cubic-bezier(.2,.8,.2,1)}
-.chyron b{display:block;background:var(--teal);color:#06261d;font:700 clamp(22px,3vw,30px)/1 "Barlow Condensed",sans-serif;padding:12px 18px 10px}
-.chyron i{display:block;font-style:normal;background:#141615;color:#fff;font-weight:500;font-size:15px;padding:8px 18px;width:fit-content;max-width:100%}
+.portrait::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 -120px 80px -60px rgba(0,0,0,.45);pointer-events:none}
+.chyron{position:absolute;z-index:1;left:0;right:10%;bottom:7%;animation:in .8s .3s both var(--ease)}
+.chyron b{display:block;background:var(--acc);color:var(--onacc);font:700 clamp(22px,2.6vw,28px)/1 var(--brandf);padding:11px 16px 9px}
+.chyron i{display:block;font-style:normal;background:rgba(20,21,23,.92);color:var(--ink);font-weight:500;font-size:13.5px;padding:7px 16px;width:fit-content;max-width:100%}
 @keyframes in{from{transform:translateX(-100%)}to{transform:none}}
-@media(prefers-reduced-motion:reduce){.chyron{animation:none}html{scroll-behavior:auto}}
-.hero h1{font-size:clamp(40px,6vw,64px);margin-bottom:18px}
-.lead{font-size:clamp(18px,2vw,21px);color:var(--ink)}
-.hero p:not(.lead){color:var(--mut)}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
-.btn.fill{background:var(--ink);color:var(--bg)}
-.quick{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
-.quick strong{color:var(--ink);font-weight:600}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.portrait{max-width:440px;aspect-ratio:1/1.05}}
-/* condado */
-.studio{background:var(--studio);color:#eceeed}
-.studio .head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:40px}
-.studio .head img{width:clamp(120px,16vw,190px);border-radius:6px;display:block}
-.studio p{color:#b9c0bd}
-.role{display:inline-block;color:var(--teal);font-weight:600;margin-bottom:10px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
-.filters button{all:unset;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid #3a403d;color:#cfd5d2;font-weight:500;font-size:15px}
-.filters button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#06261d}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
-.vid{display:flex;flex-direction:column;text-decoration:none;background:#1c1f1e;border-radius:6px;overflow:hidden;transition:transform .2s}
-.vid:hover{transform:translateY(-3px)}
-.thumb{aspect-ratio:16/9;display:grid;place-items:center;position:relative;background:radial-gradient(120% 90% at 30% 20%,#25403a,#151817 70%)}
-.thumb svg{width:54px;height:54px}
-.thumb small{position:absolute;left:12px;top:10px;font-size:13px;font-weight:600;color:var(--teal)}
-.vid .t{padding:14px 16px 4px;font-weight:600;color:#fff;line-height:1.35}
-.vid .go{padding:0 16px 14px;font-size:14px;color:#8f9894;margin-top:auto}
-.reels{margin-top:52px}
-.reels .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
-.reel .thumb{aspect-ratio:9/12;background:radial-gradient(110% 80% at 70% 15%,#2c4d45,#151817 70%)}
-/* documentary */
-.doc{background:#0b0c0c;color:#e9ece9;position:relative;overflow:hidden}
-.doc::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 80% 10%,rgba(29,107,53,.45),transparent 70%);pointer-events:none}
-.doc .wrap{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
-.doc img{width:100%;border-radius:4px;display:block;box-shadow:0 30px 60px rgba(0,0,0,.6)}
-.status{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1b1503;font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:16px}
-.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#1b1503;animation:pulse 1.6s infinite}
-@keyframes pulse{50%{opacity:.25}}
-@media(prefers-reduced-motion:reduce){.status::before{animation:none}}
-.doc h2{color:var(--gold)}
-.by{color:#9aa39e;margin:8px 0 22px}
-.doc p{color:#c7cdc9}
-.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0}
-.acts div{border-top:2px solid var(--green);padding-top:12px}
-.acts b{display:block;color:var(--gold);font-family:"Barlow Condensed";font-size:20px;margin-bottom:4px}
-.acts span{font-size:15px;color:#b4bbb6}
-.people{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.people span{border:1px solid #2f3a33;border-radius:999px;padding:6px 14px;font-size:14px;color:#d8ddd9}
-.people em{font-style:normal;color:#8d978f}
-@media(max-width:760px){.doc .wrap{grid-template-columns:1fr}.doc img{max-width:340px}.acts{grid-template-columns:1fr}}
-/* radio + profile */
-.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.sec-head p{color:var(--mut);margin:0}
-.rows{border-top:2px solid var(--ink)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.row h3{font-size:26px}
-.row p{margin:0;color:var(--mut)}
-.row time{font-weight:600;white-space:nowrap;color:var(--tealD)}
-.note{margin-top:18px;color:var(--mut);font-size:15px}
-.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;margin-top:40px}
-.aud h3{font-size:22px;margin-bottom:4px}
-.aud .sub{color:var(--mut);font-size:15px;margin-bottom:12px}
-.trk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
-.trk button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
-.trk button svg{width:16px;height:16px;fill:currentColor}
-.trk.on button{background:var(--teal);color:#06261d}
-.trk .nm{font-weight:600;line-height:1.3}
-.trk .sb{font-size:14px;color:var(--mut);line-height:1.35;margin-top:2px}
-.pod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:center}
-.pod iframe{width:100%;height:352px;border:0;border-radius:12px;display:block}
-.spot{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:#1db954;color:#06210f;font-weight:700;text-decoration:none;margin-top:8px}
-.spot.rss{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-left:6px}
-@media(max-width:760px){.pod{grid-template-columns:1fr}}
-.bar{height:6px;background:var(--line);border-radius:3px;margin-top:8px;cursor:pointer;position:relative}
-.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--tealD);border-radius:3px}
-.trk time{font-size:14px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(max-width:700px){.row{grid-template-columns:1fr;gap:6px}}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px}
-.box h3{font-size:22px;margin-bottom:14px}
-.box ul{list-style:none;margin:0;padding:0}
-.box li{padding:7px 0;border-bottom:1px solid var(--line)}
-.box li:last-child{border:0}
-.box li small{display:block;color:var(--mut);font-size:14px}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14.5px}
-/* contact */
-.contact{background:var(--teal);color:#06261d}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
-.contact h2{font-size:clamp(40px,6vw,64px)}
-.contact p{margin:10px 0 0;font-size:18px}
-.mail{font:700 clamp(20px,2.6vw,28px) "Barlow Condensed",sans-serif;overflow-wrap:anywhere}
-.soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.soc a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#06261d;color:#fff;text-decoration:none;font-weight:600}
-@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
-footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mut);text-align:center}
-.yt{cursor:pointer;background:#000}.yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .2s}.yt:hover img{opacity:1}.yt svg,.yt small{position:relative;z-index:1}.yt small{position:absolute;background:#141615;padding:2px 8px;border-radius:4px}
+.hero h1{font-size:clamp(38px,5vw,54px);margin-bottom:16px}
+.lead{font-size:clamp(16px,1.6vw,17.5px);color:var(--ink);line-height:1.6}
+.hero p:not(.lead){color:var(--ink2);font-size:15px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.quick span{display:inline-flex;align-items:center;gap:6px;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:13px;color:var(--mut)}
+.quick strong{color:var(--ink2);font-weight:600}
+
+/* ── El Condado ───────────────────────────────── */
+.studio .head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:center;padding:20px;margin-bottom:28px}
+.studio .head img{width:clamp(76px,12vw,120px);border-radius:12px;display:block}
+.studio .head h2{margin-bottom:8px}
+.studio p{color:var(--ink2)}
+.studio .head p{margin:0!important;font-size:15px}
+.role{display:inline-flex;align-items:center;gap:6px;color:var(--acc2);background:var(--accbg);font-weight:600;font-size:12.5px;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+@container (max-width:520px){.studio .head{grid-template-columns:1fr}}
+.studio h3{font-size:17px}
+.ytg{margin:4px 0 14px;color:var(--mut);font-size:14px}
+.filters{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;margin:0 0 16px;background:var(--s1);border:1px solid var(--line);border-radius:12px}
+.filters button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border-radius:9px;color:var(--mut);font-weight:500;font-size:13.5px;transition:background .15s,color .15s,transform .12s var(--ease)}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--s3);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
+.filters button:focus-visible{box-shadow:0 0 0 2px var(--acc)}
+.filters button[data-f]:not([data-f=all])::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cc,var(--mut))}
+[data-f=vlog],.c-vlog{--cc:var(--c-vlog)}[data-f=pod],.c-pod{--cc:var(--c-pod)}[data-f=guia],.c-guia{--cc:var(--c-guia)}[data-f=rep],.c-rep{--cc:var(--c-rep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.vid{display:flex;flex-direction:column;overflow:hidden;text-decoration:none}
+.thumb{aspect-ratio:16/9;display:grid;place-items:center;position:relative;background:var(--s1)}
+.thumb svg{width:48px;height:48px;transition:transform .25s var(--ease)}
+.yt:hover svg{transform:scale(1.08)}
+.vid .t{padding:12px 16px 16px;font-weight:600;color:var(--ink);line-height:1.4;font-size:14.5px}
+.vid a.t{text-decoration:none}.vid a.t:hover{color:var(--acc2)}
+.yt{cursor:pointer;background:#000}
+.yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.yt:hover img{opacity:1}
+.yt svg,.yt small{position:relative;z-index:1}
+.yt small{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;background:rgba(11,12,13,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;border:1px solid var(--line)}
+.yt small.cat::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cc,var(--acc))}
 .yt iframe,.ig iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vid a.t{text-decoration:none}.vid a.t:hover{text-decoration:underline}
-.ig{position:relative;height:620px;background:#fff;border-radius:6px;overflow:hidden}
+.ytc{margin-top:18px}
+.reels{margin-top:40px}
+.reels p{color:var(--mut)!important;font-size:14px}
 .reels .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.ig{position:relative;height:620px;background:#fff;overflow:hidden}
+.also{margin:8px 4px 0;font-size:13px;color:var(--mut)}.also a{color:var(--ink2);font-weight:600;text-decoration:none}.also a:hover{color:var(--acc2)}.also span{font-weight:400;color:var(--mut)}
+
+/* ── documental ───────────────────────────────── */
+.doc>.wrap{position:relative;display:grid;grid-template-columns:1fr;gap:28px;align-items:start;padding:clamp(18px,3cqw,32px);background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.doc>.wrap::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 90% 0%,rgba(245,184,74,.07),transparent 70%);pointer-events:none}
+.doc>.wrap>*{position:relative}
+@container (min-width:720px){.doc>.wrap{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,4cqw,48px)}}
+.doc img{width:100%;max-width:340px;border-radius:12px;display:block;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+@media(min-width:761px){.doc img{position:sticky;top:32px}}
+.by{color:var(--mut);margin:8px 0 18px;font-size:14px}
+.doc p{color:var(--ink2);font-size:15px}
+.teaser{margin:20px 0 6px}
+.teaser h3,.doc h3{font-size:15.5px;margin:6px 0 10px!important}
+.tz{border-radius:12px;overflow:hidden;max-width:620px;border:1px solid var(--line)}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:22px 0}
+.acts div{padding:14px 16px;border-left:3px solid var(--warn);border-radius:12px}
+.acts b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:4px}
+.acts span{font-size:13.5px;color:var(--mut);line-height:1.45;display:block}
+
+/* ── podcast i ràdio ──────────────────────────── */
+.pod{display:grid;grid-template-columns:1fr;gap:24px;align-items:start;padding:clamp(18px,3cqw,28px)}
+@container (min-width:760px){.pod{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+.pod iframe{width:100%;height:352px;border:0;border-radius:12px;display:block;background:var(--s1)}
+.spot{margin:6px 6px 0 0}
+.eps{margin-top:22px}.eps h3{font-size:15.5px;margin-bottom:10px}
+.trk{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px 10px 10px;border-radius:12px;margin-bottom:8px}
+.trk button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;background:var(--s3);color:var(--ink);display:grid;place-items:center;transition:transform .12s var(--ease),background .15s}
+.trk button:hover{background:#2c2d32}
+.trk button:active{transform:scale(.92)}
+.trk button:focus-visible{box-shadow:0 0 0 2px var(--acc)}
+.trk button svg{width:14px;height:14px;fill:currentColor}
+.trk.on{border-color:rgba(27,197,158,.35)}
+.trk.on button{background:var(--acc);color:var(--onacc)}
+.trk .nm{font-weight:600;line-height:1.3;font-size:14px}
+.trk .sb{font-size:12.5px;color:var(--mut);line-height:1.35;margin-top:2px}
+.bar{height:4px;background:var(--s3);border-radius:4px;margin-top:8px;cursor:pointer;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--acc);border-radius:4px}
+.trk time{font-size:12.5px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eprow{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}.eprow span{color:var(--mut);font-size:13px;white-space:nowrap}
+/* experiència de ràdio: línia de passos amb punts */
+.rows{position:relative;display:flex;flex-direction:column;gap:12px;padding-left:26px}
+.rows::before{content:"";position:absolute;left:6px;top:22px;bottom:22px;width:2px;background:var(--line2);border-radius:2px}
+.rows .row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:18px 20px}
+.rows .row::before{content:"";position:absolute;left:-26px;top:23px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--acc);box-shadow:0 0 0 4px var(--bg)}
+.row h3{font-size:16.5px;grid-column:1}
+.row p{margin:0;color:var(--ink2);font-size:14px;grid-column:1/-1}
+.row time{grid-column:2;grid-row:1;align-self:center;font-weight:600;font-size:12.5px;white-space:nowrap;color:var(--acc2);background:var(--accbg);padding:2px 10px;border-radius:20px}
+.note{margin-top:16px;color:var(--mut);font-size:14px}
+.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;margin-top:32px}
+.aud h3{font-size:16.5px;margin-bottom:2px}
+.aud .sub{color:var(--mut);font-size:13.5px;margin-bottom:12px}
+
+/* ── perfil ───────────────────────────────────── */
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.box{padding:20px}
+.box h3{font-size:15.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.box h3::before{content:"";width:3px;height:16px;border-radius:3px;background:var(--acc)}
+.box ul{list-style:none;margin:0;padding:0}
+.box li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:500}
+.box li:first-child{padding-top:0}
+.box li:last-child{border:0;padding-bottom:0}
+.box li small{display:block;color:var(--mut);font-size:12.5px;font-weight:400;margin-top:2px}
+.early{margin-top:14px;padding:18px 20px;font-size:13.5px;color:var(--mut)}
+.early h3{font-size:14.5px;color:var(--ink2);margin-bottom:4px}.early p{margin:0 0 10px}
+.early ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px 24px}
+.early li a{color:var(--ink2);text-decoration:none}.early li a:hover{color:var(--acc2)}
+.early small{display:block;font-size:12px}
+.early .all{display:inline-flex;align-items:center;margin-top:12px;color:var(--ink2);text-decoration:none;font-weight:500}
+.early .all:hover{color:var(--acc2)}
+
+/* ── audiència ────────────────────────────────── */
+.aud-stats[hidden]{display:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.st{padding:20px}
+.st b{display:block;font:700 clamp(30px,3.2vw,36px)/1 var(--brandf);color:var(--acc2);font-variant-numeric:tabular-nums}
+.st span{display:block;margin-top:8px;color:var(--mut);font-size:13.5px;line-height:1.4}
+.stnote{margin-top:12px;font-size:12.5px;color:var(--mut)}
+.hl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 24px}.hl b{font:700 40px/1 var(--brandf);color:var(--acc2)}.hl small{display:block;color:var(--acc2);font-weight:600;margin-bottom:2px}.hl p{margin:0;color:var(--ink2)}.hl a{color:var(--ink);font-weight:600;white-space:nowrap}@media(max-width:700px){.hl{grid-template-columns:1fr}}
+
+/* ── contacte ─────────────────────────────────── */
+.contact .wrap{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr;gap:24px;align-items:center;padding:clamp(22px,4cqw,40px);border-radius:22px}
+.contact .wrap::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 120% at 100% 0%,rgba(27,197,158,.16),transparent 60%);pointer-events:none}
+.contact .wrap>*{position:relative}
+@container (min-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr) auto;gap:32px}}
+.contact h2{font-size:clamp(34px,4vw,44px)}
+.contact p{margin:10px 0 0;font-size:15.5px;color:var(--ink2)}
+.mail{display:inline-block;font:700 clamp(22px,2.4vw,28px)/1.1 var(--brandf);color:var(--acc2);text-decoration:none;overflow-wrap:anywhere}
+.mail:hover{text-decoration:underline;text-underline-offset:4px}
+.soc{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+footer{padding:8px 16px 28px;font-size:12.5px;color:var(--mut);text-align:center}
 .pv{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-@media(min-width:761px){.doc img{position:sticky;top:90px}}
-.teaser{margin:22px 0 4px}.tz{border-radius:6px;overflow:hidden;max-width:620px}
-.tzlink{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--gold);color:#1b1503;font-weight:700;text-decoration:none}
-.cvb{background:#fff!important;color:#06261d!important}
-.eps{margin-top:26px}.eps h3{font-size:20px;margin-bottom:10px}
-.eprow{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}.eprow span{color:var(--mut);font-size:14px;white-space:nowrap}
-.early{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
-.early h3{font-size:18px;color:var(--ink);margin-bottom:4px}.early p{margin:0 0 8px}
-.early ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px}.early li a{color:var(--ink)}.early small{display:block;font-size:13px}
-.early .all{display:inline-block;margin-top:10px;color:var(--mut)}
+.cvb{background:var(--acc)!important;color:var(--onacc)!important}
 .pu,.prnote,.prname{display:none}
+
+/* ── entrada escalonada (només en arribar a cada secció) ── */
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.anim section:not(.seen) .rv,.anim header.band:not(.seen) .rv{opacity:0}
+.anim .seen .rv{animation:up .5s var(--ease) both;animation-delay:calc(var(--i,0) * 40ms)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .chyron,.anim .seen .rv,.status::before{animation:none}
+  .anim section:not(.seen) .rv{opacity:1}
+  *{transition-duration:.01ms!important}
+}
 @media print{
 @page{size:A4;margin:14mm 14mm 16mm}
 :root{color-scheme:light}
@@ -203,38 +319,38 @@ h2,h3,.sec-head{break-after:avoid}.pod,.aud>div,.rows{break-inside:avoid}
 footer{padding:2mm 0}
 a{text-decoration:none}
 }
-.hl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:#1c1f1e;border:1px solid #2c3a35;border-radius:8px;padding:18px 22px;margin:0 0 26px}.hl b{font:700 46px/1 "Barlow Condensed",sans-serif;color:var(--teal)}.hl small{display:block;color:var(--teal);font-weight:600;margin-bottom:2px}.hl p{margin:0;color:#dfe5e2}.hl a{color:#fff;font-weight:600;white-space:nowrap}@media(max-width:700px){.hl{grid-template-columns:1fr}}
 @media print{.hl{background:none!important;border-color:#ccc!important}.hl p,.hl a{color:#141615!important}}
-.dl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
-.dl>span{font-size:14px;color:var(--mut);font-weight:600;margin-right:4px}
-.dlb{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:600;text-decoration:none;transition:border-color .2s,transform .2s}
-.dlb:hover{border-color:var(--tealD);transform:translateY(-2px)}.dlb svg{color:var(--tealD)}
-.dlb small{font-size:11px;font-weight:700;background:var(--teal);color:#06261d;border-radius:5px;padding:2px 6px}
-.ytg{margin:-8px 0 16px;color:#9aa39e;font-size:15px}
 @media print{.dl{display:none!important}}
-.ytc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#ff0033;color:#fff;font-weight:700;text-decoration:none;margin-top:22px}.ytc:hover{background:#d9002b}
 @media print{.ytc{background:none!important;color:#141615!important;padding:0!important;min-height:0}.ytc::after{content:" — youtube.com/@ElCondado_";font-weight:400;color:#666}}
-.also{margin:8px 2px 0;font-size:14px;color:#9aa39e}.also a{color:#fff;font-weight:600}.also span{font-weight:400;color:#9aa39e}
 @media print{.also{color:#555}.also a{color:#141615}}
-.aud-stats[hidden]{display:none}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
-.st{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 20px}
-.st b{display:block;font:700 clamp(34px,4.4vw,48px)/1 "Barlow Condensed",sans-serif;color:var(--tealD);font-variant-numeric:tabular-nums}
-.st span{display:block;margin-top:8px;color:var(--mut);font-size:15px;line-height:1.35}
-.stnote{margin-top:14px;font-size:13px;color:var(--mut)}
-@media(max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.st{break-inside:avoid}}
+@media print{
+:root{--bg:#fff;--s1:#fff;--s2:#f4f4f4;--s3:#eee;--ink:#141615;--ink2:#333;--mut:#666;--line:#ddd;--line2:#ccc;--card:none;--acc2:#0b8f6f;--accbg:transparent}
+.top,.side,.scrim{display:none!important}
+body{padding:0!important}body::before,.contact .wrap::before,.doc>.wrap::before,.portrait::after{display:none!important}
+.band{container-type:normal}
+.rv{opacity:1!important;animation:none!important}
+.doc>.wrap,.contact .wrap,.studio .head,.pod{border:0!important;padding:0!important;background:none!important}
+.rows{padding-left:0}.rows::before,.rows .row::before{display:none}.rows .row{border:0;border-bottom:1px solid #ddd;border-radius:0;padding:2mm 0}
+svg.ar{display:none}
+}
 </style>
 <script data-goatcounter="https://elcondado.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="brand" href="#inici">Marc Alonso <span>i Bueno</span></a>
-  <div class="links">
-    <a href="#el-condado" data-i="nCond">El Condado</a><a href="#documental" data-i="nDoc">Documental</a><a href="#podcast" data-i="nPod">Podcast</a><a href="#radio" data-i="nRad">Ràdio</a><a href="#perfil" data-i="nPerf">Perfil</a><a href="#contacte" data-i="nCont">Contacte</a>
+<header class="top">
+  <a class="brand" href="#inici"><img src="marc.jpg" alt=""><span><b>Marc Alonso i Bueno</b><small data-i="nRole">Periodista</small></span></a>
+  <button class="menub" id="menub" aria-expanded="false" aria-controls="side"><span id="cursec">Inici</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M6 9l6 6 6-6"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<nav class="side" id="side">
+  <a class="brand" href="#inici"><img src="marc.jpg" alt=""><span><b>Marc Alonso i Bueno</b><small data-i="nRole">Periodista</small></span></a>
+  <div class="links"><a href="#inici" data-s="inici"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span data-i="nHome">Inici</span></a><a href="#el-condado" data-s="el-condado"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg><span data-i="nCond">El Condado</span><em id="nV"></em></a><a href="#documental" data-s="documental"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><span data-i="nDoc">Documental</span></a><a href="#podcast" data-s="podcast"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span data-i="nPod">Podcast</span><em id="nE"></em></a><a href="#radio" data-s="radio"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.9 7.5a10 10 0 0 0 0 9M19.1 7.5a10 10 0 0 1 0 9M8 9.8a5 5 0 0 0 0 4.4M16 9.8a5 5 0 0 1 0 4.4"/><circle cx="12" cy="12" r="1.6"/></svg><span data-i="nRad">Ràdio</span><em id="nA"></em></a><a href="#perfil" data-s="perfil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span data-i="nPerf">Perfil</span></a><a href="#audiencia" data-s="audiencia" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i="auH">Audiència</span></a><a href="#contacte" data-s="contacte"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span data-i="nCont">Contacte</span></a></div>
+  <div class="sfoot">
+    <div class="lang" role="group" aria-label="Idioma"><button data-l="ca">CA</button><button data-l="es">ES</button><button data-l="en">EN</button></div>
+    <small>Sant Andreu de la Barca</small>
   </div>
-  <div class="lang" role="group" aria-label="Idioma"><button data-l="ca">CA</button><button data-l="es">ES</button><button data-l="en">EN</button></div>
-</div></nav>
+</nav>
 
 <header class="band hero" id="inici"><div class="wrap">
   <div class="portrait">
@@ -277,7 +393,7 @@ a{text-decoration:none}
     <p class="by" data-i="dBy"></p>
     <p data-i="dLog"></p>
     <p data-i="dSyn"></p>
-    <div class="teaser"><h3 style="font-size:20px;margin:6px 0 10px" data-i="tzH">Teaser del documental</h3><span class="pu">youtu.be/Bhmk9Lj7eF0</span><div class="thumb yt tz" data-yt="Bhmk9Lj7eF0" role="button" tabindex="0" aria-label="Teaser"><img src="https://i.ytimg.com/vi/Bhmk9Lj7eF0/hqdefault.jpg" alt="" loading="lazy"><small>Teaser</small><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="#f2c230"/><path d="M22 17l16 10-16 10z" fill="#1b1503"/></svg></div></div>
+    <div class="teaser"><h3 style="font-size:20px;margin:6px 0 10px" data-i="tzH">Teaser del documental</h3><span class="pu">youtu.be/Bhmk9Lj7eF0</span><div class="thumb yt tz" data-yt="Bhmk9Lj7eF0" role="button" tabindex="0" aria-label="Teaser"><img src="https://i.ytimg.com/vi/Bhmk9Lj7eF0/hqdefault.jpg" alt="" loading="lazy"><small>Teaser</small><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="#1bc59e"/><path d="M22 17l16 10-16 10z" fill="#04251c"/></svg></div></div>
     <div class="acts" id="acts"></div>
     <h3 style="font-size:20px" data-i="dPeople">Testimonis</h3>
     <div class="people" id="people"></div>
@@ -297,7 +413,7 @@ a{text-decoration:none}
   <div class="aud" id="audio"></div>
 </div></section>
 
-<section class="band" id="perfil" style="padding-top:0"><div class="wrap">
+<section class="band" id="perfil"><div class="wrap">
   <div class="sec-head"><h2 data-i="pH">Perfil</h2></div>
   <div class="cols" id="profile"></div>
   <div class="early"><h3 data-i="wH">Primers escrits</h3><p data-i="wP"></p><ul id="early"></ul><a class="all" href="https://el-condado.blogspot.com/" target="_blank" rel="noopener" data-i="wAll">Tot el blog →</a></div>
@@ -327,7 +443,7 @@ a{text-decoration:none}
 <script>
 {
 const T={
-ca:{auH:"Audiència",auP:"Dades d'Instagram i YouTube dels últims 30 dies.",auV:"visualitzacions en 30 dies",auE:"d'interacció als reels",auA:"de l'audiència té entre 18 i 34 anys",auS:"de l'audiència és d'Espanya",auU:"Actualitzat el",auSrc:"Font: Metricool",alsoOn:"També a",ytC:"Veure el canal a YouTube →",dlH:"Descàrregues",dlP:"Portfolio",dlC:"Currículum",ytG:"Més de 20.000 visualitzacions i 145 hores de visionat en l'últim any.",hlR:"El reel més vist",hlT:"La pregunta a Melanie Parejo sobre com s'atorgaria el premi Spotify al Benidorm Fest. Més d'11.000 reproduccions.",hlB:"Veure el reel →",pdfB:"Descarrega el portfolio (PDF)",pdfF:"pdf/Portfolio_Marc_Alonso_CA.pdf",prNote:"Versió en PDF. Vídeos, àudios i episodis es poden escoltar a podcastelcondado.github.io/Portfolio",epH:"Últims episodis",wH:"Primers escrits",wP:"Textos d'abans de la carrera (2018–2019), al blog d'El Condado.",wAll:"Tot el blog →",wPrev:"Previa",wCron:"Crònica",wRep:"Reportatge",wSA:"publicat originalment a Sexto Anillo",tzH:"Teaser del documental",tzB:"Veure el teaser a YouTube →",cvB:"Descarrega el CV",cvF:"cv/CV_Marc_Alonso_CAT.pdf",podR:"Subscriu-te per RSS",aud:{glories:["Inauguració del parc de les Glòries","Notícia · Barcelona"],suicidi:["Augmenten les consultes sobre suïcidi","Notícia · Salut"],ecall:["Avisos automàtics d'accidents","Reportatge · L'eCall dels cotxes i la detecció d'accidents dels mòbils"],alemanya:["Arrenca la jornada electoral a Alemanya","Crònica"],sanremo:["Olly guanya el Festival de Sanremo","Crònica"],tibidabo:["El Tibidabo obre temporada i apuja preus","Notícia"],alzheimer:["Un test per detectar l'Alzheimer de manera precoç","Notícia · L'empresa catalana Starlab"],but:["Butlletí informatiu","Butlletí complet"]},nPod:"Podcast",podH:"Podcast",podP:"Els últims episodis del podcast d'El Condado. Escolta'ls aquí mateix o subscriu-t'hi des de la teva aplicació de podcasts.",podB:"Escolta a Spotify →",nCond:"El Condado",nDoc:"Documental",nRad:"Ràdio",nPerf:"Perfil",nCont:"Contacte",
+ca:{nHome:"Inici",nRole:"Periodista",auH:"Audiència",auP:"Dades d'Instagram i YouTube dels últims 30 dies.",auV:"visualitzacions en 30 dies",auE:"d'interacció als reels",auA:"de l'audiència té entre 18 i 34 anys",auS:"de l'audiència és d'Espanya",auU:"Actualitzat el",auSrc:"Font: Metricool",alsoOn:"També a",ytC:"Veure el canal a YouTube →",dlH:"Descàrregues",dlP:"Portfolio",dlC:"Currículum",ytG:"Més de 20.000 visualitzacions i 145 hores de visionat en l'últim any.",hlR:"El reel més vist",hlT:"La pregunta a Melanie Parejo sobre com s'atorgaria el premi Spotify al Benidorm Fest. Més d'11.000 reproduccions.",hlB:"Veure el reel →",pdfB:"Descarrega el portfolio (PDF)",pdfF:"pdf/Portfolio_Marc_Alonso_CA.pdf",prNote:"Versió en PDF. Vídeos, àudios i episodis es poden escoltar a podcastelcondado.github.io/Portfolio",epH:"Últims episodis",wH:"Primers escrits",wP:"Textos d'abans de la carrera (2018–2019), al blog d'El Condado.",wAll:"Tot el blog →",wPrev:"Previa",wCron:"Crònica",wRep:"Reportatge",wSA:"publicat originalment a Sexto Anillo",tzH:"Teaser del documental",tzB:"Veure el teaser a YouTube →",cvB:"Descarrega el CV",cvF:"cv/CV_Marc_Alonso_CAT.pdf",podR:"Subscriu-te per RSS",aud:{glories:["Inauguració del parc de les Glòries","Notícia · Barcelona"],suicidi:["Augmenten les consultes sobre suïcidi","Notícia · Salut"],ecall:["Avisos automàtics d'accidents","Reportatge · L'eCall dels cotxes i la detecció d'accidents dels mòbils"],alemanya:["Arrenca la jornada electoral a Alemanya","Crònica"],sanremo:["Olly guanya el Festival de Sanremo","Crònica"],tibidabo:["El Tibidabo obre temporada i apuja preus","Notícia"],alzheimer:["Un test per detectar l'Alzheimer de manera precoç","Notícia · L'empresa catalana Starlab"],but:["Butlletí informatiu","Butlletí complet"]},nPod:"Podcast",podH:"Podcast",podP:"Els últims episodis del podcast d'El Condado. Escolta'ls aquí mateix o subscriu-t'hi des de la teva aplicació de podcasts.",podB:"Escolta a Spotify →",nCond:"El Condado",nDoc:"Documental",nRad:"Ràdio",nPerf:"Perfil",nCont:"Contacte",
 chyron:"Periodista · Producció de TV, ràdio i premsa",h1:"Esport, cultura i política",
 lead:"Soc periodista i explico l'actualitat esportiva, cultural i política. A més, estic especialitzat en producció de televisió, ràdio i premsa. Amb El Condado som mitjà acreditat a la NFL, el Benidorm Fest i altres grans esdeveniments.",
 p2:"Combino rigor informatiu i narrativa audiovisual: investigo, escric, produeixo, presento i edito, tant en format llarg com en vídeo curt per a xarxes.",
@@ -352,7 +468,7 @@ prof:[["Formació",[["Diploma d'Especialització en Producció de TV, Ràdio i P
 ["Comunicació",[["Community Manager · Barcelona Dragons","Abr. – set. 2024 · Contingut digital i comunicats oficials"],["Creador de contingut · El Condado","Des de nov. 2020 · Pòdcast i cobertures acreditades"]]],
 ["Idiomes",[["Català i castellà","Nadiu"],["Anglès","B2 certificat"]]]],
 ctH:"Parlem?",ctP:"Per a col<span class='pv'>·</span>laboracions, produccions o propostes de feina."},
-es:{auH:"Audiencia",auP:"Datos de Instagram y YouTube de los últimos 30 días.",auV:"visualizaciones en 30 días",auE:"de interacción en los reels",auA:"de la audiencia tiene entre 18 y 34 años",auS:"de la audiencia es de España",auU:"Actualizado el",auSrc:"Fuente: Metricool",alsoOn:"También en",ytC:"Ver el canal en YouTube →",dlH:"Descargas",dlP:"Portfolio",dlC:"Currículum",ytG:"Más de 20.000 visualizaciones y 145 horas de visionado en el último año.",hlR:"El reel más visto",hlT:"La pregunta a Melanie Parejo sobre cómo se iba a otorgar el premio Spotify en el Benidorm Fest. Más de 11.000 reproducciones.",hlB:"Ver el reel →",pdfB:"Descarga el portfolio (PDF)",pdfF:"pdf/Portfolio_Marc_Alonso_ES.pdf",prNote:"Versión en PDF. Los vídeos, audios y episodios se pueden escuchar en podcastelcondado.github.io/Portfolio",epH:"Últimos episodios",wH:"Primeros escritos",wP:"Textos de antes de la carrera (2018–2019), en el blog de El Condado.",wAll:"Todo el blog →",wPrev:"Previa",wCron:"Crónica",wRep:"Reportaje",wSA:"publicado originalmente en Sexto Anillo",tzH:"Teaser del documental",tzB:"Ver el teaser en YouTube →",cvB:"Descarga el CV",cvF:"cv/CV_Marc_Alonso_ESP.pdf",podR:"Suscríbete por RSS",aud:{glories:["Inauguración del parque de las Glòries","Noticia · Barcelona"],suicidi:["Aumentan las consultas sobre suicidio","Noticia · Salud"],ecall:["Avisos automáticos de accidentes","Reportaje · El eCall de los coches y la detección de accidentes de los móviles"],alemanya:["Arranca la jornada electoral en Alemania","Crónica"],sanremo:["Olly gana el Festival de Sanremo","Crónica"],tibidabo:["El Tibidabo abre temporada y sube precios","Noticia"],alzheimer:["Un test para detectar el alzhéimer de forma precoz","Noticia · La empresa catalana Starlab"],but:["Boletín informativo","Boletín completo"]},nPod:"Podcast",podH:"Podcast",podP:"Los últimos episodios del podcast de El Condado. Escúchalos aquí mismo o suscríbete desde tu aplicación de pódcasts.",podB:"Escúchalo en Spotify →",nCond:"El Condado",nDoc:"Documental",nRad:"Radio",nPerf:"Perfil",nCont:"Contacto",
+es:{nHome:"Inicio",nRole:"Periodista",auH:"Audiencia",auP:"Datos de Instagram y YouTube de los últimos 30 días.",auV:"visualizaciones en 30 días",auE:"de interacción en los reels",auA:"de la audiencia tiene entre 18 y 34 años",auS:"de la audiencia es de España",auU:"Actualizado el",auSrc:"Fuente: Metricool",alsoOn:"También en",ytC:"Ver el canal en YouTube →",dlH:"Descargas",dlP:"Portfolio",dlC:"Currículum",ytG:"Más de 20.000 visualizaciones y 145 horas de visionado en el último año.",hlR:"El reel más visto",hlT:"La pregunta a Melanie Parejo sobre cómo se iba a otorgar el premio Spotify en el Benidorm Fest. Más de 11.000 reproducciones.",hlB:"Ver el reel →",pdfB:"Descarga el portfolio (PDF)",pdfF:"pdf/Portfolio_Marc_Alonso_ES.pdf",prNote:"Versión en PDF. Los vídeos, audios y episodios se pueden escuchar en podcastelcondado.github.io/Portfolio",epH:"Últimos episodios",wH:"Primeros escritos",wP:"Textos de antes de la carrera (2018–2019), en el blog de El Condado.",wAll:"Todo el blog →",wPrev:"Previa",wCron:"Crónica",wRep:"Reportaje",wSA:"publicado originalmente en Sexto Anillo",tzH:"Teaser del documental",tzB:"Ver el teaser en YouTube →",cvB:"Descarga el CV",cvF:"cv/CV_Marc_Alonso_ESP.pdf",podR:"Suscríbete por RSS",aud:{glories:["Inauguración del parque de las Glòries","Noticia · Barcelona"],suicidi:["Aumentan las consultas sobre suicidio","Noticia · Salud"],ecall:["Avisos automáticos de accidentes","Reportaje · El eCall de los coches y la detección de accidentes de los móviles"],alemanya:["Arranca la jornada electoral en Alemania","Crónica"],sanremo:["Olly gana el Festival de Sanremo","Crónica"],tibidabo:["El Tibidabo abre temporada y sube precios","Noticia"],alzheimer:["Un test para detectar el alzhéimer de forma precoz","Noticia · La empresa catalana Starlab"],but:["Boletín informativo","Boletín completo"]},nPod:"Podcast",podH:"Podcast",podP:"Los últimos episodios del podcast de El Condado. Escúchalos aquí mismo o suscríbete desde tu aplicación de pódcasts.",podB:"Escúchalo en Spotify →",nCond:"El Condado",nDoc:"Documental",nRad:"Radio",nPerf:"Perfil",nCont:"Contacto",
 chyron:"Periodista · Producción de TV, radio y prensa",h1:"Deporte, cultura y política",
 lead:"Soy periodista y cuento la actualidad deportiva, cultural y política. Además, estoy especializado en producción de televisión, radio y prensa. Con El Condado somos medio acreditado en la NFL, el Benidorm Fest y otros grandes eventos.",
 p2:"Combino rigor informativo y narrativa audiovisual: investigo, escribo, produzco, presento y edito, tanto en formato largo como en vídeo corto para redes.",
@@ -377,7 +493,7 @@ prof:[["Formación",[["Diploma de Especialización en Producción de TV, Radio y
 ["Comunicación",[["Community Manager · Barcelona Dragons","Abr. – sep. 2024 · Contenido digital y comunicados oficiales"],["Creador de contenido · El Condado","Desde nov. 2020 · Pódcast y coberturas acreditadas"]]],
 ["Idiomas",[["Catalán y castellano","Nativo"],["Inglés","B2 certificado"]]]],
 ctH:"¿Hablamos?",ctP:"Para colaboraciones, producciones o propuestas de trabajo."},
-en:{auH:"Audience",auP:"Instagram and YouTube data from the last 30 days.",auV:"views in 30 days",auE:"engagement rate on reels",auA:"of the audience is aged 18–34",auS:"of the audience is in Spain",auU:"Updated",auSrc:"Source: Metricool",alsoOn:"Also on",ytC:"Visit the YouTube channel →",dlH:"Downloads",dlP:"Portfolio",dlC:"CV",ytG:"Over 20,000 views and 145 hours of watch time in the last year.",hlR:"Most-watched reel",hlT:"My question to Melanie Parejo about how the Spotify award would be decided at Benidorm Fest. Over 11,000 views.",hlB:"Watch the reel →",pdfB:"Download portfolio (PDF)",pdfF:"pdf/Portfolio_Marc_Alonso_EN.pdf",prNote:"PDF version. Videos, audio pieces and episodes are available at podcastelcondado.github.io/Portfolio",epH:"Latest episodes",wH:"Early writing",wP:"Pieces from before my journalism degree (2018–2019), on the El Condado blog.",wAll:"Full blog →",wPrev:"Preview",wCron:"Match report",wRep:"Feature",wSA:"originally published in Sexto Anillo",tzH:"Documentary teaser",tzB:"Watch the teaser on YouTube →",cvB:"Download CV",cvF:"cv/CV_Marc_Alonso_ENG.pdf",podR:"Subscribe via RSS",aud:{glories:["Glòries Park opens","News piece · Barcelona"],suicidi:["Rise in suicide-related consultations","News piece · Health"],ecall:["Automatic crash alerts","Feature · eCall in cars and crash detection on smartphones"],alemanya:["Polling day gets under way in Germany","Report"],sanremo:["Olly wins the Sanremo Festival","Report"],tibidabo:["Tibidabo opens its season with higher prices","News piece"],alzheimer:["A test for early detection of Alzheimer's","News piece · Catalan company Starlab"],but:["News bulletin","Full bulletin"]},nPod:"Podcast",podH:"Podcast",podP:"The latest episodes of the El Condado podcast. Listen right here or subscribe in your podcast app.",podB:"Listen on Spotify →",nCond:"El Condado",nDoc:"Documentary",nRad:"Radio",nPerf:"Profile",nCont:"Contact",
+en:{nHome:"Home",nRole:"Journalist",auH:"Audience",auP:"Instagram and YouTube data from the last 30 days.",auV:"views in 30 days",auE:"engagement rate on reels",auA:"of the audience is aged 18–34",auS:"of the audience is in Spain",auU:"Updated",auSrc:"Source: Metricool",alsoOn:"Also on",ytC:"Visit the YouTube channel →",dlH:"Downloads",dlP:"Portfolio",dlC:"CV",ytG:"Over 20,000 views and 145 hours of watch time in the last year.",hlR:"Most-watched reel",hlT:"My question to Melanie Parejo about how the Spotify award would be decided at Benidorm Fest. Over 11,000 views.",hlB:"Watch the reel →",pdfB:"Download portfolio (PDF)",pdfF:"pdf/Portfolio_Marc_Alonso_EN.pdf",prNote:"PDF version. Videos, audio pieces and episodes are available at podcastelcondado.github.io/Portfolio",epH:"Latest episodes",wH:"Early writing",wP:"Pieces from before my journalism degree (2018–2019), on the El Condado blog.",wAll:"Full blog →",wPrev:"Preview",wCron:"Match report",wRep:"Feature",wSA:"originally published in Sexto Anillo",tzH:"Documentary teaser",tzB:"Watch the teaser on YouTube →",cvB:"Download CV",cvF:"cv/CV_Marc_Alonso_ENG.pdf",podR:"Subscribe via RSS",aud:{glories:["Glòries Park opens","News piece · Barcelona"],suicidi:["Rise in suicide-related consultations","News piece · Health"],ecall:["Automatic crash alerts","Feature · eCall in cars and crash detection on smartphones"],alemanya:["Polling day gets under way in Germany","Report"],sanremo:["Olly wins the Sanremo Festival","Report"],tibidabo:["Tibidabo opens its season with higher prices","News piece"],alzheimer:["A test for early detection of Alzheimer's","News piece · Catalan company Starlab"],but:["News bulletin","Full bulletin"]},nPod:"Podcast",podH:"Podcast",podP:"The latest episodes of the El Condado podcast. Listen right here or subscribe in your podcast app.",podB:"Listen on Spotify →",nCond:"El Condado",nDoc:"Documentary",nRad:"Radio",nPerf:"Profile",nCont:"Contact",
 chyron:"Journalist · TV, radio and press production",h1:"Sport, culture and politics",
 lead:"I'm a journalist covering sport, culture and politics, and I specialise in television, radio and press production. With El Condado, we're accredited media at the NFL, Benidorm Fest and other major events.",
 p2:"I combine rigorous reporting with audiovisual storytelling: I research, write, produce, present and edit, both long-form pieces and short videos for social media.",
@@ -444,21 +560,22 @@ const also=(t,tk,yt)=>(tk||yt)?`<p class="also">${t.alsoOn} ${[tk?`<a href="${tk
 const CAT_ORDER=["vlog","pod","guia","rep"];
 const catKey={vlog:"fVlog",pod:"fPod",guia:"fGuia",rep:"fRep"};
 const catLabel=(t,c)=>t[catKey[c]]||(t.catLabel&&t.catLabel[c])||c.charAt(0).toUpperCase()+c.slice(1);
-const play='<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="#1fcfa3"/><path d="M22 17l16 10-16 10z" fill="#06261d"/></svg>';
+const play='<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="#1bc59e"/><path d="M22 17l16 10-16 10z" fill="#04251c"/></svg>';
+const icAr='<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let lang="ca",filt="all";
 try{const s=localStorage.getItem("ma-lang");if(T[s])lang=s}catch(e){}
 const $=id=>document.getElementById(id);
 function render(){
   const t=T[lang];document.documentElement.lang=lang;
-  document.querySelectorAll("[data-i]").forEach(el=>{const v=t[el.dataset.i];if(typeof v==="string")el.innerHTML=v});
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=t[el.dataset.i];if(typeof v==="string")el.innerHTML=/ →$/.test(v)?v.slice(0,-2)+icAr:v});
   document.querySelectorAll("[data-ialt]").forEach(el=>el.alt=t[el.dataset.ialt]);
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
   {const present=[...new Set(V.map(v=>v[2]))].sort((a,b)=>{const ia=CAT_ORDER.indexOf(a),ib=CAT_ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});
    if(filt!=="all"&&!present.includes(filt))filt="all";
    $("filters").style.display=present.length>1?"":"none";
    $("filters").innerHTML=[`<button data-f="all" aria-pressed="${filt==="all"}">${t.fAll}</button>`].concat(present.map(k=>`<button data-f="${k}" aria-pressed="${k===filt}">${catLabel(t,k)}</button>`)).join("");}
-  $("videos").innerHTML=V.filter(v=>filt==="all"||v[2]===filt).map(([ti,id,c])=>`<div class="vid"><div class="thumb yt" data-yt="${id}" role="button" tabindex="0" aria-label="${esc(ti)}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><small>${catLabel(t,c)}</small>${play}</div><a class="t" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${esc(ti)}</a><span class="pu">${catLabel(t,c)} · youtu.be/${id}</span></div>`).join("");
+  $("videos").innerHTML=V.filter(v=>filt==="all"||v[2]===filt).map(([ti,id,c])=>`<div class="vid"><div class="thumb yt" data-yt="${id}" role="button" tabindex="0" aria-label="${esc(ti)}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><small class="cat c-${c}">${catLabel(t,c)}</small>${play}</div><a class="t" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${esc(ti)}</a><span class="pu">${catLabel(t,c)} · youtu.be/${id}</span></div>`).join("");
   $("reels").innerHTML=R.map(([id,tk,yt],i)=>`<div><div class="ig"><span class="pu">${t.reel} ${i+1} · instagram.com/reel/${id}</span><iframe data-src="https://www.instagram.com/reel/${id}/embed" loading="lazy" allowtransparency="true" title="${t.reel} ${i+1}"></iframe></div>${also(t,tk,yt)}</div>`).join("");
   setTimeout(()=>typeof lazyFrames==="function"&&lazyFrames(),0);
   $("acts").innerHTML=t.acts.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
@@ -467,6 +584,7 @@ function render(){
   $("eps").innerHTML=EP.map(([n,dt,du,src],i)=>`<div class="trk${cur==="ep"+i?" on":""}" data-a="ep${i}" data-src="${src}"><button aria-label="${esc(n)}">${cur==="ep"+i&&!player.paused?icS:icP}</button><div><div class="nm">${esc(n)}</div><div class="sb">${fmtD(dt)}</div><div class="bar"><i></i></div></div><time>${du}</time></div>`).join("");
   $("early").innerHTML=BL.map(([n,u,ty,y,sa])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a><small>${t[ty]} · ${y}${sa?" · "+t.wSA:""}</small></li>`).join("");
   if(typeof renderStats==="function")renderStats(t);
+  {const n=(id,v)=>{const e=$(id);if(e)e.textContent=v};n("nV",Math.min(V.length,MAXV));n("nE",EP.length);n("nA",A[0].length+A[1].length);}
   $("audio").innerHTML=[t.audH,t.audH2].map((g,i)=>`<div><h3>${g[0]}</h3><div class="sub">${g[1]}</div>${A[i].map(([f,d])=>{const [n,sb]=t.aud[f];return `<div class="trk${cur===f?" on":""}" data-a="${f}"><button aria-label="${n}">${cur===f&&!player.paused?icS:icP}</button><div><div class="nm">${n}</div><div class="sb">${sb}</div><div class="bar"><i></i></div></div><time>${d}</time></div>`}).join("")}</div>`).join("");
   $("radioRows").innerHTML=t.radio.map(([a,b,c])=>`<div class="row"><h3>${a}</h3><p>${b}</p><time>${c}</time></div>`).join("");
   $("profile").innerHTML=t.prof.map(([h,c])=>`<div class="box"><h3>${h}</h3>${typeof c==="string"?`<div class="tags">${c.slice(5).split("|").map(x=>`<span>${x}</span>`).join("")}</div>`:`<ul>${c.map(([a,b])=>`<li>${a}<small>${b}</small></li>`).join("")}</ul>`}</div>`).join("");
@@ -482,8 +600,8 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)
   if(a.id==="cvbtn")gc("cv-"+lang,"CV ("+lang+")");
   else if(a.classList.contains("pdfbtn"))gc("portfolio-pdf-"+lang,"Portfolio PDF ("+lang+")");
   else if(/^https?:/.test(u)&&!a.closest(".vid"))gc("link-"+u.replace(/^https?:\/\/(www\.)?/,"").split(/[?#]/)[0],a.textContent.trim().slice(0,60));});
-document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;try{localStorage.setItem("ma-lang",lang)}catch(x){}render()});
-$("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;render()});
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;try{localStorage.setItem("ma-lang",lang)}catch(x){}render();markRv();setCur(curSec)});
+$("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;render();markRv()});
 const gc=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title:title||path,event:true})}catch(e){}};
 // Els iframes externs (Instagram, Spotify) es carreguen només quan s'hi acosta l'usuari,
 // i mentre no toqui la pàgina, cap iframe pot fer saltar la posició inicial.
@@ -503,12 +621,36 @@ const renderStats=t=>{if(!STATS)return;const nf=(n,d=0)=>{try{return new Intl.Nu
   const items=[[nf(STATS.views_30d),t.auV],[nf(STATS.reels_engagement_pct,1)+" %",t.auE],[nf(STATS.audience_18_34_pct)+" %",t.auA],[nf(STATS.audience_spain_pct)+" %",t.auS]];
   $("stats").innerHTML=items.map(([n,l])=>`<div class="st"><b>${n}</b><span>${l}</span></div>`).join("");
   let d=STATS.updated;try{d=new Intl.DateTimeFormat(lang==="en"?"en-GB":lang,{day:"numeric",month:"long",year:"numeric"}).format(new Date(STATS.updated+"T12:00:00"))}catch(e){}
-  $("stnote").textContent=`${t.auU} ${d} · ${t.auSrc}`;$("audiencia").hidden=false};
+  $("stnote").textContent=`${t.auU} ${d} · ${t.auSrc}`;$("audiencia").hidden=false;{const l=document.querySelector('.links a[data-s="audiencia"]');if(l)l.hidden=false}if(typeof markRv==="function")markRv()};
 fetch("data/stats.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(s=>{if(s&&s.views_30d){STATS=s;renderStats(T[lang])}}).catch(()=>{});
 const playYT=el=>{if(el.querySelector("iframe"))return;gc("video-"+el.dataset.yt,el.getAttribute("aria-label")||"video");el.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${el.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="YouTube"></iframe>`};
 document.addEventListener("click",e=>{const y=e.target.closest(".yt");if(y)playYT(y)});
 document.addEventListener("keydown",e=>{const y=e.target.closest(".yt");if(y&&(e.key==="Enter"||e.key===" ")){e.preventDefault();playYT(y)}});
-render();
+// Navegació: barra lateral (escriptori) i menú desplegable (mòbil), amb la secció actual.
+const side=$("side"),menub=$("menub"),scrim=$("scrim");
+const setMenu=o=>{side.classList.toggle("open",o);scrim.classList.toggle("open",o);menub.setAttribute("aria-expanded",o)};
+menub.addEventListener("click",()=>setMenu(!side.classList.contains("open")));
+scrim.addEventListener("click",()=>setMenu(false));
+side.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+const secs=[...document.querySelectorAll("header.band[id],section.band[id]")];
+const setCur=id=>{let lbl="";document.querySelectorAll(".links a").forEach(a=>{const on=a.dataset.s===id;a.setAttribute("aria-current",on);if(on)lbl=a.querySelector("span").textContent});if(lbl)$("cursec").textContent=lbl};
+let curSec="inici";
+if("IntersectionObserver" in window){
+  const atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+  const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){curSec=atEnd()?"contacte":e.target.id;setCur(curSec)}}),{rootMargin:"-40% 0px -55% 0px"});
+  secs.forEach(s=>secIO.observe(s));
+  addEventListener("scroll",()=>{if(atEnd()){curSec="contacte";setCur(curSec)}},{passive:true});
+}
+// Entrada escalonada de les targetes en arribar a cada secció (40 ms entre una i altra).
+const RV=".portrait,.hero .wrap>div:last-child,.studio .head,.vid,#reels>div,.doc>.wrap,.pod,.rows .row,#audio .trk,.box,.early,.st,.contact .wrap";
+var markRv=()=>secs.forEach(s=>s.querySelectorAll(RV).forEach((el,i)=>{el.classList.add("rv");el.style.setProperty("--i",Math.min(i,12))}));
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  document.documentElement.classList.add("anim");secs[0].classList.add("seen");
+  const seenIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("seen");seenIO.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+  secs.forEach(s=>seenIO.observe(s));
+}
+render();markRv();setCur(curSec);
 }
 </script>
 </body>
