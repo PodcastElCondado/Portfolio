@@ -36,7 +36,7 @@ Inici (foto amb rètol de TV, titular "Esport, cultura i política", descàrregu
 ### Afegir un vídeo de YouTube
 1. Títol **exacte** de YouTube (oEmbed: `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json`).
 2. A `index.html`, just sota la línia `const V=[`, afegeix `["TÍTOL","ID","categoria"],`. La llista va **del més recent al més antic**.
-3. Categories: `vlog` (Vlogs), `pod` (Podcast HailMary), `guia` (Guies i previes, també explicadors), `rep` (Anàlisi). En Marc **no vol "Reportatge"**: no té reportatges.
+3. Categories: `vlog` (Vlogs), `pod` (Podcast HailMary), `guia` (Guies i previes, també explicadors), `rep` (Anàlisi: opinió i actualitat comentada), `report` (Reportatge: peça amb investigació/fets, des del 17/12/2026; el primer és el d'Eurovisió i Rússia/Israel). Les categories s'afegeixen quan apareix un vídeo que ho demana: si un vídeo no encaixa bé en cap, se'n pot crear una de nova (pas 4).
 4. Només es mostren els `MAXV = 12` primers; el 13è desapareix sol. Les etiquetes de filtre es generen soles segons les categories visibles. Categoria nova: afegeix-la a `CAT_ORDER`, `catKey` i el text als tres idiomes.
 5. Si el vídeo és una estrena programada encara privada, no es pot llegir el títol: demana'l a en Marc o espera que sigui públic.
 

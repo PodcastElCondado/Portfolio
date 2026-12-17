@@ -25,7 +25,7 @@
   --ink:#ededef;--ink2:#b9bac0;--mut:#80828a;
   --acc:#1bc59e;--acc2:#35e0b4;--accbg:rgba(27,197,158,.14);--onacc:#04251c;
   --warn:#f5b84a;--warnbg:rgba(245,184,74,.14);--red:#ff6b5e;--vio:#a78bfa;--viobg:rgba(167,139,250,.14);
-  --c-vlog:#5b9cff;--c-pod:#ff8a4c;--c-guia:#ff6bb5;--c-rep:#a78bfa;
+  --c-vlog:#5b9cff;--c-pod:#ff8a4c;--c-guia:#ff6bb5;--c-rep:#a78bfa;--c-report:#34d399;
   --card:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));
   --ease:cubic-bezier(.2,.8,.2,1);
   --ui:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,sans-serif;
@@ -156,7 +156,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:none;box-s
 .filters button[aria-pressed=true]{background:var(--s3);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
 .filters button:focus-visible{box-shadow:0 0 0 2px var(--acc)}
 .filters button[data-f]:not([data-f=all])::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cc,var(--mut))}
-[data-f=vlog],.c-vlog{--cc:var(--c-vlog)}[data-f=pod],.c-pod{--cc:var(--c-pod)}[data-f=guia],.c-guia{--cc:var(--c-guia)}[data-f=rep],.c-rep{--cc:var(--c-rep)}
+[data-f=vlog],.c-vlog{--cc:var(--c-vlog)}[data-f=pod],.c-pod{--cc:var(--c-pod)}[data-f=guia],.c-guia{--cc:var(--c-guia)}[data-f=rep],.c-rep{--cc:var(--c-rep)}[data-f=report],.c-report{--cc:var(--c-report)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
 .vid{display:flex;flex-direction:column;overflow:hidden;text-decoration:none}
 .thumb{aspect-ratio:16/9;display:grid;place-items:center;position:relative;background:var(--s1)}
@@ -451,7 +451,7 @@ cta1:"Veure treballs",cta2:"Contacte",
 quick:"<span><strong>Periodisme</strong> · UAB</span><span><strong>Producció TV, ràdio i premsa</strong> · UAB</span><span><strong>Català · Castellà · Anglès</strong></span>",
 cRole:"Mitjà digital i podcast propi",cDesc:"Esport, cultura i entreteniment amb mirada pròpia: previes i guies d'esdeveniments, anàlisi, vlogs des de dins i el podcast HailMary. Present a YouTube, TikTok, Instagram i X. La cobertura del Benidorm Fest 2026 va superar les 34.000 reproduccions en reels.",
 vHead:"Vídeos a YouTube",rHead:"Reels i clips",rNote:"Més de 90.000 reproduccions en l'últim any.",
-fAll:"Tots",fVlog:"Vlogs",fPod:"Podcast",fGuia:"Guies i previes",fRep:"Anàlisi",
+fAll:"Tots",fVlog:"Vlogs",fPod:"Podcast",fGuia:"Guies i previes",fRep:"Anàlisi",fReport:"Reportatge",
 yt:"Veure a YouTube →",ig:"Veure a Instagram →",reel:"Reel",
 dStatus:"En desenvolupament · Cerca de productora i pressupost",dBy:"Un documental de Marc Alonso · Idea, direcció i producció",posterAlt:"Cartell provisional de L'últim alè dels Dragons",
 dLog:"La història dels Barcelona Dragons, un dels equips històrics del futbol americà a Europa: dels inicis i el títol de la World Bowl del 1997 a la desaparició del 2003, el retorn el 2020 i una última temporada caòtica que va acabar amb l'equip fora de l'ELF.",
@@ -476,7 +476,7 @@ cta1:"Ver trabajos",cta2:"Contacto",
 quick:"<span><strong>Periodismo</strong> · UAB</span><span><strong>Producción TV, radio y prensa</strong> · UAB</span><span><strong>Catalán · Castellano · Inglés</strong></span>",
 cRole:"Medio digital y podcast propio",cDesc:"Deporte, cultura y entretenimiento con mirada propia: previas y guías de eventos, análisis, vlogs desde dentro y el podcast HailMary. Presente en YouTube, TikTok, Instagram y X. La cobertura del Benidorm Fest 2026 superó las 34.000 reproducciones en reels.",
 vHead:"Vídeos en YouTube",rHead:"Reels y clips",rNote:"Más de 90.000 reproducciones en el último año.",
-fAll:"Todos",fVlog:"Vlogs",fPod:"Podcast",fGuia:"Guías y previas",fRep:"Análisis",
+fAll:"Todos",fVlog:"Vlogs",fPod:"Podcast",fGuia:"Guías y previas",fRep:"Análisis",fReport:"Reportaje",
 yt:"Ver en YouTube →",ig:"Ver en Instagram →",reel:"Reel",
 dStatus:"En desarrollo · Búsqueda de productora y presupuesto",dBy:"Un documental de Marc Alonso · Idea, dirección y producción",posterAlt:"Cartel provisional de L'últim alè dels Dragons",
 dLog:"La historia de los Barcelona Dragons, uno de los equipos históricos del fútbol americano en Europa: de sus inicios y el título de la World Bowl de 1997 a su desaparición en 2003, el regreso en 2020 y una última temporada caótica que terminó con el equipo fuera de la ELF.",
@@ -501,7 +501,7 @@ cta1:"See my work",cta2:"Contact",
 quick:"<span><strong>Journalism</strong> · UAB</span><span><strong>TV, radio and press production</strong> · UAB</span><span><strong>Catalan · Spanish · English</strong></span>",
 cRole:"My own digital outlet and podcast",cDesc:"Sport, culture and entertainment with a point of view: event previews and guides, analysis, behind-the-scenes vlogs and the HailMary podcast. On YouTube, TikTok, Instagram and X. Our Benidorm Fest 2026 coverage passed 34,000 reel views.",
 vHead:"YouTube videos",rHead:"Reels and clips",rNote:"Over 90,000 views in the last year.",
-fAll:"All",fVlog:"Vlogs",fPod:"Podcast",fGuia:"Guides and previews",fRep:"Analysis",
+fAll:"All",fVlog:"Vlogs",fPod:"Podcast",fGuia:"Guides and previews",fRep:"Analysis",fReport:"Report",
 yt:"Watch on YouTube →",ig:"Watch on Instagram →",reel:"Reel",
 dStatus:"In development · Seeking a production company and budgeting",dBy:"A documentary by Marc Alonso · Concept, direction and production",posterAlt:"Provisional poster for L'últim alè dels Dragons",
 dLog:"The story of the Barcelona Dragons, one of the historic American football teams in Europe: from their beginnings and the 1997 World Bowl title to their disappearance in 2003, their return in 2020 and a chaotic final season that ended with the team out of the ELF.",
@@ -522,7 +522,7 @@ ctH:"Let's talk",ctP:"For collaborations, productions or job opportunities."}
 // Vídeos, del més recent al més antic. Afegir els nous a dalt: només es mostren els MAXV primers.
 const MAXV=12;
 const V=[
-["Eurovisión echó a Rusia en 24 horas. ¿Por qué Israel sigue?","kfh_aOhzjv0","rep"],
+["Eurovisión echó a Rusia en 24 horas. ¿Por qué Israel sigue?","kfh_aOhzjv0","report"],
 ["La HUELGA de los empresarios que puede cancelar la MLB","vlEI_ye-_24","rep"],
 ["El FRACASO del COE: 3 medallas que tapan 21 años de Alejandro Blanco","jU1SiWrx99k","rep"],
 ["¿La NFL lo está haciendo bien en España? | Hail Mary 4","l6bQ3Zyfqg4","pod"],
@@ -558,8 +558,8 @@ const R=["DhAO4wlSjQD",["Dg7FPEUyky9","https://www.tiktok.com/@marcalob/video/77
 const also=(t,tk,yt)=>(tk||yt)?`<p class="also">${t.alsoOn} ${[tk?`<a href="${tk}" target="_blank" rel="noopener">TikTok <span>(@${(tk.match(/@([^/?]+)/)||[,"condadocat"])[1]})</span></a>`:"",yt?`<a href="${yt}" target="_blank" rel="noopener">YouTube</a>`:""].filter(Boolean).join(" · ")}</p>`:"";
 // Etiquetes dinàmiques: només surten les categories que tenen algun vídeo visible.
 // Per afegir-ne una de nova: posar la clau al vídeo (p. ex. "entrevista") i el text a T (catLabel).
-const CAT_ORDER=["vlog","pod","guia","rep"];
-const catKey={vlog:"fVlog",pod:"fPod",guia:"fGuia",rep:"fRep"};
+const CAT_ORDER=["vlog","pod","guia","rep","report"];
+const catKey={vlog:"fVlog",pod:"fPod",guia:"fGuia",rep:"fRep",report:"fReport"};
 const catLabel=(t,c)=>t[catKey[c]]||(t.catLabel&&t.catLabel[c])||c.charAt(0).toUpperCase()+c.slice(1);
 const play='<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="#1bc59e"/><path d="M22 17l16 10-16 10z" fill="#04251c"/></svg>';
 const icAr='<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
