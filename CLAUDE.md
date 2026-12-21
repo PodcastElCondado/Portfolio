@@ -11,7 +11,7 @@ Marc escriu en castellà o català; respon-li en el mateix idioma. Treballa de n
 |---|---|
 | `index.html` | Tota la web en un sol fitxer: HTML + CSS + JS en línia. No hi ha build. |
 | `marc.jpg`, `condado.jpg`, `dragons.jpg` | Foto d'en Marc, logo d'El Condado, cartell del documental |
-| `og.jpg` | Imatge de previsualització en compartir l'enllaç (1200×630) |
+| `og.jpg` | Imatge de previsualització en compartir l'enllaç (1200×630). Es genera amb `tools/og_build.py` a partir de `tools/og.html`. Si la canvies, puja el `?v=N` de `og:image` i `twitter:image` a `index.html` perquè WhatsApp/LinkedIn no ensenyin la vella de memòria cau |
 | `audio/*.mp3` | Peces de ràdio (Ràdio 4) |
 | `cv/CV_Marc_Alonso_{CAT,ESP,ENG}.pdf` | CV en tres idiomes (el botó "Currículum" baixa el de l'idioma actiu) |
 | `pdf/Portfolio_Marc_Alonso_{CA,ES,EN}.pdf` | Portfolio de 2 pàgines, generat amb `tools/pdf_build.py` |

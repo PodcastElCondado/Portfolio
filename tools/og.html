@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- Plantilla de og.jpg (1200x630), la imatge de previsualització en compartir l'enllaç.
+     Mateixa línia gràfica que la web (fosc tipus Linear/Arc, accent verd El Condado, Barlow Condensed).
+     Per regenerar-la: python3 tools/og_build.py -->
+<html lang="ca"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c0d;--ink:#ededef;--ink2:#b9bac0;--mut:#80828a;--acc:#1bc59e;--acc2:#35e0b4;--accbg:rgba(27,197,158,.14);--onacc:#04251c;
+  --line:rgba(255,255,255,.07);--brandf:"Barlow Condensed",sans-serif;--ui:"Segoe UI",Inter,-apple-system,Roboto,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);position:relative;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(700px 520px at 100% 0%,rgba(27,197,158,.13),transparent 70%),
+  radial-gradient(640px 480px at 0% 100%,rgba(167,139,250,.08),transparent 70%)}
+.ph{position:absolute;left:64px;top:52px;width:366px;height:526px;border-radius:16px;overflow:hidden;
+  border:1px solid var(--line);background:#141517}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.chy{position:absolute;left:0;right:8%;bottom:7%}
+.chy b{display:block;background:var(--acc);color:var(--onacc);font:700 31px/1 var(--brandf);padding:12px 18px 10px}
+.chy i{display:block;font-style:normal;background:rgba(20,21,23,.92);color:var(--ink);font-weight:500;font-size:16px;padding:8px 18px;width:fit-content;white-space:nowrap}
+.tx{position:absolute;left:494px;right:64px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.pill{align-self:flex-start;background:var(--accbg);color:var(--acc2);font-weight:600;font-size:20px;padding:7px 16px;border-radius:20px;margin-bottom:22px}
+h1{font:700 84px/.98 var(--brandf);letter-spacing:-.5px;margin-bottom:22px}
+p{color:var(--ink2);font-size:25px;line-height:1.4}
+.url{position:absolute;left:494px;bottom:52px;color:var(--mut);font-size:19px;display:flex;align-items:center;gap:10px}
+.url::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+</style></head><body>
+<div class="ph"><img src="../marc.jpg" alt="">
+  <div class="chy"><b>Marc Alonso i Bueno</b><i>Periodista · TV, ràdio i premsa</i></div></div>
+<div class="tx">
+  <span class="pill">Portfolio</span>
+  <h1>Esport, cultura<br>i política</h1>
+  <p>El Condado, Catalunya Ràdio, Ràdio 4 i el documental <span style="color:var(--ink)">L'últim alè dels Dragons</span>.</p>
+</div>
+<div class="url">podcastelcondado.github.io/Portfolio</div>
+</body></html>
