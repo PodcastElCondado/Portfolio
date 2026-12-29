@@ -63,7 +63,7 @@ La secció es diu **"Reels i clips"** (també hi van clips dels vídeos, no nom�
 `const A=[[...emeses],[...proves d'estudi]]` amb `["clau","fitxer","durada"]`; els títols i subtítols són a `T.<idioma>.aud`.
 
 ### Estadístiques (secció Audiència)
-- `data/stats.json` el reescriu cada **dilluns a les 7:49** una tasca programada de Claude ("Actualitzar estadístiques del portfolio") amb dades de **Metricool** (brandId `5492060`). No l'editis a mà llevat que en Marc ho demani.
+- `data/stats.json` el reescriu cada **dilluns a les 7:49** una tasca programada de Claude ("Actualitzar estadístiques del portfolio (planificador)", `trig_01XA17mY578wwbFTURffYAry`; l'antiga amb Metricool està en pausa) amb les xifres del **planificador d'El Condado**: `https://el-condado-planificador.pages.dev/api/portfolio` (pública, només lectura, sense contrasenya; dades directes d'Instagram i YouTube, sense Metricool des del 29/12/2026). Si algun camp ve `null` o alguna data de `mod` té més de 3 dies, el fitxer es queda com estava. La tasca ha de córrer a l'entorn "portfolio", que té aquest domini permès. No l'editis a mà llevat que en Marc ho demani.
 - Camps: `views_30d`, `reels_engagement_pct`, `audience_18_34_pct`, `audience_spain_pct`, `updated`.
 - Criteri d'en Marc amb les xifres: discretes, una per secció, les més cridaneres; millor creixement o pics que totals de seguidors (que són baixos). No destacar-les amb blocs grans.
 
